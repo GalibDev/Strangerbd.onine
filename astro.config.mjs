@@ -1,0 +1,1 @@
+export default {site:'https://strangerbd.online', trailingSlash:'always',build:{inlineStylesheets:'never'}}

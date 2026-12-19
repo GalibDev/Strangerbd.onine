@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+/home*.png
+/guide*.png
+/thumb.png

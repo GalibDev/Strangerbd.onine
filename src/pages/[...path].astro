@@ -1,0 +1,50 @@
+---
+import {slugs,url,pages,faq} from '../data'
+import Icon from '../Icon.astro'
+import '@fontsource-variable/inter/index.css'
+import '../style.css'
+export function getStaticPaths(){
+ return [0,1].flatMap(b=>slugs.map((_,i)=>({params:{path:url(b,i).slice(1,-1)||undefined},props:{b,i}})))
+}
+const {b,i}=Astro.props
+const p=pages[b], [name,desc,...body]=p[i], home=b?'প্রথম পাতা':'Home'
+const link=j=>url(b,j), abs=(l,j)=>new URL(url(l,j),Astro.site).href
+const canonical=abs(b,i),title=i?name+' | '+p[0][0]:name+(b?' | বাংলায় অপরিচিতদের সঙ্গে চ্যাট':' | Free Bangla Stranger Chat BD')
+const schema={'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:'Stranger BD Online',url:abs(0,0),inLanguage:['en','bn']},{'@type':'BreadcrumbList',itemListElement:(i?[0,i]:[0]).map((j,k)=>({'@type':'ListItem',position:k+1,name:p[j][0],item:abs(b,j)}))}]}
+---
+<!doctype html>
+<html lang={b?'bn':'en'}><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title><meta name="description" content={desc}/>
+<link rel="icon" href="/logo.webp"/><link rel="canonical" href={canonical}/>
+{['en','bn','x-default'].map((l,k)=><link rel="alternate" hreflang={l} href={abs(k===1?1:0,i)}/>)}
+{Object.entries({title,description:desc,url:canonical,type:'website',site_name:'StrangerBD Online',locale:b?'bn_BD':'en_US',image:new URL('/share.png',Astro.site).href}).map(([key,v])=><meta property={'og:'+key} content={v}/>)}
+<script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+</head><body>
+<header><a href={link(0)}><img src="/logo.webp" alt=""/>StrangerBD</a><a href={url(1-b,i)}>বাংলা / EN</a>
+<details><summary aria-label={b?'মেনু':'Menu'}><Icon name="menu"/></summary><nav>{p.map(([n],j)=><a href={link(j)}>{j?n:home}</a>)}</nav></details></header>
+<main>
+{!i?<><section class="hero">
+<img src="/boy.webp" alt=""/><img src="/girl.webp" alt=""/>
+<div>{b?'বেনামে · বিনামূল্যে · ১৮+':'ANONYMOUS · FREE · 18+'}</div>
+<h1>{b?'দুই অচেনা মানুষ।':'Two strangers.'}<br/><em>{b?'একটা আলাপ।':'One conversation.'}</em></h1>
+<p>{b?'নতুন কারও সঙ্গে পরিচিত হোন। বাংলা বা ইংরেজিতে মন খুলে কথা বলুন।':'Meet someone new. Talk freely in Bangla or English.'}</p></section>
+<section class="preview"><h2><Icon name="user"/>{b?'চ্যাটের নমুনা':'Chat preview'}</h2>
+<div>{b?'হাই!':'Hey!'} কেমন আছো? 👋</div><div>ভালো! তুমি কেমন আছো?</div><div>{b?'চলো বন্ধু হই':"Let's be friends"} 😊</div></section></>:<article>
+<a href={link(0)}>{home}</a> / {name}<h1>{name}</h1><p>{desc}</p>
+{body.map((v,k)=>k%2?<p>{v}</p>:<h2>{v}</h2>)}
+{i===11&&<a href="https://github.com/GalibDev/Strangerbd.onine/issues">{b?'গিটহাবে প্রকাশ্যে মতামত দিন':'Post public feedback on GitHub'} ↗</a>}
+</article>}
+{i===8&&<section class="faq">{faq[b].map(([q,a])=><details><summary>{q}<Icon name="chevron-down"/></summary><p>{a}</p></details>)}</section>}
+{i<9&&<a class="cta" href="https://strangerbd.xyz/"><Icon name="send"/>{b?'চ্যাট শুরু করুন':'Start Chatting'}<Icon name="arrow-right"/></a>}
+{!i?<><div class="row">{['shield-check','zap','message-circle'].map((n,k)=><div><Icon name={n}/>{(b?['বেনামে','সরাসরি চ্যাট','নিবন্ধন নেই']:['Anonymous','Instant Chat','No Signup'])[k]}</div>)}</div>
+<p class="note">{b?'নিবন্ধন লাগে না · চ্যাট খুলবে .xyz এ':'No registration required · Chat opens on .xyz'}</p>
+<h2>{b?'নতুন আলাপ শুরু হোক এখানেই।':'A new conversation starts here.'}</h2>
+<p class="intro">{b?'র‍্যান্ডম চ্যাটে বাংলাদেশের নানা প্রান্তের মানুষের সঙ্গে পরিচিত হোন।':'Discover random chat and connect with new people across Bangladesh.'}</p>
+<div class="cards">{['messages-square','shuffle','user-round','globe'].map((n,k)=><a href={link(k+1)}><Icon name={n}/><strong>{p[k+1][0]}</strong><small>{b?'গাইড পড়ুন':'Explore guide'} →</small></a>)}</div>
+<h2>{b?'যেভাবে কাজ করে':'How it works'}</h2>
+<div class="row steps">{['mouse-pointer-click','users','message-circle'].map((n,k)=><div><Icon name={n}/>{(b?['শুরু','মিল','আলাপ']:['Start','Match','Chat'])[k]}</div>)}</div>
+<section class="faq"><h2>{p[8][0]}</h2>{faq[b].slice(0,4).map(([q,a])=><details><summary>{q}<Icon name="chevron-down"/></summary><p>{a}</p></details>)}</section></>:<aside>{[1,2,3,4,5,6,7,8].filter(j=>j!==i).map(j=><a href={link(j)}>{p[j][0]}</a>)}</aside>}
+</main>
+<footer><strong>StrangerBD Online</strong>{[9,7,10,11].map((j,k)=><>{k>0&&' · '}<a href={link(j)}>{j===7?(b?'নিরাপত্তা':'Safety'):j===9&&!b?'About':p[j][0]}</a></>)}<p>© 2026 StrangerBD</p></footer>
+</body></html>

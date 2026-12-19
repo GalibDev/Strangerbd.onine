@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+html{font-size:clamp(6px,1.17647vw,10px);--orange:#ff7100}
+body{margin:auto;width:89%;max-width:75.6rem;background:#fff9f6;text-align:center;color:#080808;font:550 2.1rem/1.32 'Inter Variable',sans-serif;letter-spacing:-.035em}
+a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#b64900}
+svg{display:block;width:100%;height:auto}span[aria-hidden]{display:block;width:4.7rem;color:var(--orange)}
+header,header a,summary,.cta,.preview h2{display:flex;align-items:center}
+header{height:6rem;position:relative;z-index:2}
+header a:first-child{font-size:2.4rem;font-weight:830;gap:.6rem;margin-right:auto}
+header img{width:3.7rem;aspect-ratio:37/31}
+header summary span[aria-hidden]{color:black;width:4rem;margin-left:4rem}
+summary{cursor:pointer;list-style:none;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+nav{position:absolute;right:0;top:100%;background:white;border-radius:2rem;box-shadow:0 1rem 4rem #0002;text-align:left;max-height:80vh;overflow:auto}
+nav a{padding:1rem 2rem}
+.hero{position:relative;color:var(--orange);padding-top:1.4rem}
+.hero img{position:absolute;width:17.6%;top:7.5rem;left:2%;border-radius:12%}
+.hero img+img{left:auto;right:2%}
+h1,h2,strong{color:#070707;font-weight:805;letter-spacing:-.045em;line-height:1.15}
+h1{font-size:4.2rem;margin:1rem 0}
+em{color:var(--orange);font-style:normal}
+p,small,footer,aside{color:#55616e}p{margin:0}
+.hero p{width:53%;margin:auto}
+.preview,.cta{margin:2.6rem auto 0;width:95%}
+.preview{background:#fdefe6;border-radius:2.3rem;padding:1.2rem 2.2rem 1.6rem;text-align:left}
+.preview h2{font-size:2.7rem;gap:1.2rem;margin:0 0 1.3rem}
+.preview span[aria-hidden]{width:3.6rem;color:#b859ef}
+.preview div{background:white;width:fit-content;border-radius:2.6rem;padding:1.45rem 2.1rem;font-size:2.2rem;margin-left:1.5rem}
+.preview div:nth-child(3){background:#ffd0ae;margin:-.5rem 0 0 auto}
+.cta{justify-content:center;gap:1rem;color:white;background:#1c1c1c;font-size:2.5rem;font-weight:720;border-radius:6rem;min-height:6.1rem}
+.cta:hover{background:#383838;color:white}
+.cta span[aria-hidden]{width:3rem;color:white}.cta span:last-child{width:2.4rem}
+.row{display:flex;margin:1.8rem 0 2rem;font-weight:650}
+.row div{flex:1;position:relative}.row div+div{border-left:1px solid #eee}
+.row span{margin:0 auto .5rem}
+h2{font-size:3.2rem;margin:2rem 0 1.2rem}
+.note+h2{font-size:3.35rem;margin-top:2.5rem}
+.intro{max-width:54rem;margin:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.7rem;margin:1.6rem .4rem}
+.cards a,.faq details{background:#fffd;border:1px solid #eee;border-radius:2rem;box-shadow:0 .2rem .3rem #0001;text-align:left}
+.cards a{display:grid;grid-template-columns:7.3rem auto;align-items:center;padding:1rem 2rem 1rem 2.8rem;min-height:10.3rem}
+.cards span{grid-row:span 2;align-self:start;margin-top:.4rem}
+small{font-size:1.9rem}
+.steps div+div{border:0}.steps div+div:before{content:'→';position:absolute;left:-1rem;top:1.5rem;color:#55616e;font-size:3rem}
+.faq h2{margin:3.3rem 0 2rem}
+.faq details{margin:1rem .4rem;font-size:2rem}
+.faq summary{padding:1rem 2.6rem}
+.faq span[aria-hidden]{color:black;width:2.5rem;flex:none}
+[open] summary span{transform:rotate(180deg)}
+.faq p{padding:0 2.6rem 2rem}
+footer{margin:3.4rem 0 6rem;border-top:1px solid #eee;padding-top:3rem}
+footer strong{display:block;font-size:3rem;margin-bottom:1.5rem}
+footer a{margin:0 .6rem}footer p{margin-top:2rem}
+article{text-align:left;line-height:1.65;font-weight:480;margin:4rem auto;font-size:max(16px,2rem)}
+article a{text-decoration:underline}article h1{color:#b64900}
+aside{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;margin-top:4rem}
+:lang(bn) :is(h1,h2,strong){line-height:1.35;letter-spacing:0}
+@media(max-width:600px){
+body{width:93%;font-size:14px}
+header{height:8rem}.hero h1{font-size:5vw}.hero p{font-size:13px;width:60%}
+.hero img{left:0}.hero img+img{right:0}
+.preview,.cta{width:100%}.preview div{font-size:14px;margin-left:0;padding:1.5rem}
+.row{font-size:13px}.note{font-size:12px}
+.cards{gap:1rem;margin:2rem 0}.cards a{grid-template-columns:4.6rem auto;padding:1.5rem 1rem;gap:.5rem;font-size:13px}.cards span[aria-hidden]{width:4rem}
+.faq details{font-size:14px}.faq summary{padding:1.6rem}
+footer a{margin:0 .2rem}
+}
