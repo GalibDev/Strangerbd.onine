@@ -64,3 +64,24 @@ header{height:8rem}.hero h1{font-size:5vw}.hero p{font-size:13px;width:60%}
 .faq details{font-size:14px}.faq summary{padding:1.6rem}
 footer a{margin:0 .2rem}
 }
+@media (prefers-reduced-motion: no-preference) {
+  .preview div {
+    animation: message-in .34s ease-out .25s backwards;
+    transform-origin: bottom left;
+  }
+  .preview div:nth-child(3) {
+    animation-delay: 1.45s;
+    transform-origin: bottom right;
+  }
+  .preview div:last-child { animation-delay: 2.65s }
+  .preview + .cta span:first-child {
+    animation: plane-nudge .72s ease-in-out 3.35s 2;
+  }
+}
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(.8rem) scale(.94) }
+}
+@keyframes plane-nudge {
+  40% { transform: translate(.55rem,-.55rem) rotate(9deg) }
+  75% { transform: translate(-.12rem,.12rem) rotate(-4deg) }
+}
